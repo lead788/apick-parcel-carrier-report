@@ -1,0 +1,25 @@
+{
+  "name": "apick-parcel-carrier-report",
+  "version": "1.0.0",
+  "description": "택배사 지정 추적 리포트 — 택배사와 운송장번호가 함께 적힌 CSV 를 읽어 택배사별 배송 현황을 보고서로 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "parcel-carrier-report": "bin/parcel-carrier-report.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/parcel-carrier-report.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "logistics",
+    "report"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

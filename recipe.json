@@ -1,0 +1,58 @@
+{
+  "id": "apick-parcel-carrier-report",
+  "bin": "parcel-carrier-report",
+  "title": "택배사 지정 추적 리포트",
+  "description": "택배사와 운송장번호가 함께 적힌 CSV 를 읽어 택배사별 배송 현황을 보고서로 만듭니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "운송장번호",
+    "alias": [],
+    "normalize": "tracking"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/parcel_tracking",
+      "params": {
+        "carrier": "{col.택배사}",
+        "trackingNumber": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "택배사(입력)",
+      "path": [
+        "$extra",
+        "택배사"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "carrierStatus"
+      ]
+    },
+    {
+      "name": "마지막 시각",
+      "path": [
+        "lastEvent.time"
+      ]
+    },
+    {
+      "name": "설명",
+      "path": [
+        "lastEvent.description"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "상태"
+    }
+  ],
+  "defaultFormat": "html"
+}
